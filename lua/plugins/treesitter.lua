@@ -5,23 +5,11 @@ return {
         config = function()
             local filetypes = { "bash", "c", "cpp", "python", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc" }
 
-            -- Lazy-load Treesitter only when opening a file of the configured types
+            require("nvim-treesitter").install(filetypes)
             vim.api.nvim_create_autocmd("FileType", {
                 pattern = filetypes,
                 callback = function()
-                    -- Setup Treesitter with your existing options
-                    require("nvim-treesitter.configs").setup {
-                        ensure_installed = filetypes,
-                        auto_install = true,
-                        highlight = {
-                            enable = true,
-                            additional_vim_regex_highlighting = { "ruby" },
-                        },
-                        indent = {
-                            enable = true,
-                            disable = { "ruby" },
-                        },
-                    }
+                    vim.treesitter.start()
                 end,
             })
         end,
